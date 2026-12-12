@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鬼种图鉴 · 恐鬼症 迷你世界复刻计划</title>
+<meta name="description" content="恐鬼症官方 30 种鬼魂，编号 00–29，中文对齐官方简中。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-txt">PHASMO<em>·</em>MC</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">核心机制</a>
+      <a href="evidence.html">证据系统</a>
+      <a href="ghosts.html" class="active">鬼种图鉴</a>
+      <a href="log.html">开发日志</a>
+      <a href="assets.html">制作资源</a>
+    </nav>
+    <span class="nav-status"><i></i>开发中 v2.0</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <p class="kicker">GHOSTS <span>/</span> 官方 30 种</p>
+    <h1 class="page-title">鬼种图鉴</h1>
+    <p class="lead">编号 00–29 就是游戏内顺序（英文名字母序），中文名对齐官方简中，含 2.0 后新增的 6 种。</p>
+  </section>
+
+  <section class="sec" id="grid-sec">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 class="sec-title">30 种鬼魂</h2>
+      <p class="sec-sub">阿斯旺已搭完行为树，点卡片可进入。</p>
+    </div>
+    <div class="ghost-grid reveal" id="ghostGrid"></div>
+    <p class="ghost-foot" id="ghostFoot">载入中…</p>
+  </section>
+
+  <section class="sec" id="back">
+    <a class="btn" href="index.html"><span>返回项目主页</span><span class="arrow">→</span></a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-l">
+      <span class="foot-brand">PHASMO<em>·</em>MC</span>
+      <span class="foot-txt">迷你世界 UGC 项目 · 非官方作品，与《恐鬼症》原作及迷你世界官方无隶属关系</span>
+    </div>
+    <div class="foot-r">
+      <span>GitHub Pages · 纯静态多页</span><br>
+      <span>无外部依赖 · 可直接部署</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const GHOSTS = [
+    ["Aswang", "阿斯旺"],
+    ["Banshee", "女妖"],
+    ["Dayan", "达魇"],
+    ["Deildegast", "界灵"],
+    ["Demon", "恶魔"],
+    ["Deogen", "雾影"],
+    ["Gallu", "加鲁"],
+    ["Goryo", "御灵"],
+    ["Hantu", "寒魔"],
+    ["Jinn", "巨灵"],
+    ["Kormos", "盲灵"],
+    ["Mare", "梦魇"],
+    ["Moroi", "魔洛伊"],
+    ["Myling", "鬼婴"],
+    ["Obake", "幻妖"],
+    ["Obambo", "奥班博"],
+    ["Oni", "赤鬼"],
+    ["Onryo", "怨灵"],
+    ["Phantom", "幻影"],
+    ["Poltergeist", "捣蛋鬼"],
+    ["Raiju", "雷魂"],
+    ["Revenant", "亡魂"],
+    ["Shade", "暗影"],
+    ["Spirit", "魂魄"],
+    ["Thaye", "刹耶"],
+    ["The Mimic", "拟魂"],
+    ["The Twins", "孪魂"],
+    ["Wraith", "魅影"],
+    ["Yokai", "妖怪"],
+    ["Yurei", "幽灵"]
+  ];
+
+  const grid = document.getElementById("ghostGrid");
+  let html = "";
+  for (let i = 0; i < 30; i++) {
+    const no = String(i).padStart(2, "0");
+    const g = GHOSTS[i] || ["—", "待补"];
+    const extra = i === 0 ? '<a class="glink" href="aswang.html">行为设计 →</a>' : "";
+    html += '<article class="gcard"><span class="gno">' + no + '</span>' +
+            '<span class="gen">' + g[0] + '</span>' +
+            '<span class="gcn">' + g[1] + '</span>' + extra + '</article>';
+  }
+  grid.innerHTML = html;
+  document.getElementById("ghostFoot").textContent =
+    "共 " + GHOSTS.length + " 种 · 编号 00–29 与官方图鉴一致 · 中文译名对齐官方简中";
+
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.animationDelay = (0.12 + Math.min(Math.max(idx, 0), 6) * 0.07) + "s";
+  });
+</script>
+
+</body>
+</html>

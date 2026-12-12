@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿斯旺 · 行为设计 · 恐鬼症 迷你世界复刻计划</title>
+<meta name="description" content="阿斯旺的行为树结构、移速与猎杀阈值参数。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-txt">PHASMO<em>·</em>MC</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">核心机制</a>
+      <a href="evidence.html">证据系统</a>
+      <a href="ghosts.html" class="active">鬼种图鉴</a>
+      <a href="log.html">开发日志</a>
+      <a href="assets.html">制作资源</a>
+    </nav>
+    <span class="nav-status"><i></i>开发中 v2.0</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <p class="kicker">BEHAVIOR TREE <span>/</span> 编号 00</p>
+    <h1 class="page-title">阿斯旺 · 行为设计</h1>
+    <p class="lead">官方 00 号鬼。特性是锁定目标后追击加速，弱点是更擅长追击而非搜寻——它很难在屋里乱走碰你，但一旦盯上就很难甩掉。</p>
+  </section>
+
+  <section class="sec" id="tree">
+    <div class="sec-head">
+      <span class="sec-no">TREE</span>
+      <h2 class="sec-title">行为树</h2>
+      <p class="sec-sub">第一只把行为树从头搭完的鬼魂逻辑：巡逻、干扰、加速、猎杀，阶段切换全部有触发条件。</p>
+    </div>
+    <div class="aswan reveal">
+      <div class="aswan-l">
+        <span class="aswan-tag">BEHAVIOR TREE</span>
+        <h3>阿斯旺</h3>
+        <span class="en">ASWANG</span>
+        <p class="aswan-p">以行为树驱动，从「每帧从这里执行」的根节点往下分出事件、条件、动作三层：平时巡逻与制造灵异现象，被发现后转入加速追击，玩家进躲藏点则收束猎杀。</p>
+        <p class="aswan-p">配套鬼体闪烁与灯光闪烁的节奏触发，让它在暗处出现时有明确的视觉预兆，而不是无声出现。</p>
+        <div class="speedbar" id="speedbar">
+          <div class="speedbar-head"><span>基础 1.53 m/s</span><span>满速 2.53 m/s</span></div>
+          <div class="speedbar-track"><div class="speedbar-fill"></div></div>
+          <p class="speedbar-caption">保持视野 8.67 秒 → 达到满速</p>
+        </div>
+      </div>
+      <div class="aswan-r">
+        <div class="kv">
+          <div class="kv-row"><span class="kv-k">基础移速</span><span class="kv-v">1.53 <b>m/s</b></span></div>
+          <div class="kv-row"><span class="kv-k">满速</span><span class="kv-v">2.53 <b>m/s</b></span></div>
+          <div class="kv-row"><span class="kv-k">加速条件</span><span class="kv-v">保持视野 <b>8.67s</b></span></div>
+          <div class="kv-row"><span class="kv-k">猎杀阈值</span><span class="kv-v">团队平均理智 <b>≤50%</b></span></div>
+          <div class="kv-row"><span class="kv-k">躲藏点</span><span class="kv-v">点内<b>不可击杀</b></span></div>
+          <div class="kv-row"><span class="kv-k">猎杀结束后</span><span class="kv-v"><b>1s</b> 全图透视</span></div>
+          <div class="kv-row"><span class="kv-k">默认证据</span><span class="kv-v">笔记 / 寒温 / 点阵</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="back">
+    <a class="btn" href="ghosts.html"><span>返回鬼种图鉴</span><span class="arrow">→</span></a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-l">
+      <span class="foot-brand">PHASMO<em>·</em>MC</span>
+      <span class="foot-txt">迷你世界 UGC 项目 · 非官方作品，与《恐鬼症》原作及迷你世界官方无隶属关系</span>
+    </div>
+    <div class="foot-r">
+      <span>GitHub Pages · 纯静态多页</span><br>
+      <span>无外部依赖 · 可直接部署</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.animationDelay = (0.12 + Math.min(Math.max(idx, 0), 6) * 0.07) + "s";
+  });
+</script>
+
+</body>
+</html>

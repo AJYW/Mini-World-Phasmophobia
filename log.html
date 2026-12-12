@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发日志 · 恐鬼症 迷你世界复刻计划</title>
+<meta name="description" content="恐鬼症复刻项目的六个搭建阶段与当前进度。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-txt">PHASMO<em>·</em>MC</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">核心机制</a>
+      <a href="evidence.html">证据系统</a>
+      <a href="ghosts.html">鬼种图鉴</a>
+      <a href="log.html" class="active">开发日志</a>
+      <a href="assets.html">制作资源</a>
+    </nav>
+    <span class="nav-status"><i></i>开发中 v2.0</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <p class="kicker">DEVLOG <span>/</span> 按阶段记录</p>
+    <h1 class="page-title">开发日志</h1>
+    <p class="lead">从地基到结算共六个阶段。完成一项就把状态改一次，能看出现在卡在哪一步。</p>
+  </section>
+
+  <section class="sec" id="timeline-sec">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2 class="sec-title">六个阶段</h2>
+      <p class="sec-sub">绿点已完成，黄标推进中，灰标待开始。</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="sec" id="back">
+    <a class="btn" href="index.html"><span>返回项目主页</span><span class="arrow">→</span></a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-l">
+      <span class="foot-brand">PHASMO<em>·</em>MC</span>
+      <span class="foot-txt">迷你世界 UGC 项目 · 非官方作品，与《恐鬼症》原作及迷你世界官方无隶属关系</span>
+    </div>
+    <div class="foot-r">
+      <span>GitHub Pages · 纯静态多页</span><br>
+      <span>无外部依赖 · 可直接部署</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const LOG = [
+    { stage: "STAGE 01", title: "地图框架与外部街道", state: "已完成", cls: "done",
+      desc: "房屋主体、车库、门廊与栅栏成型；马路、路灯、邮箱等外部街道元素铺设完毕。" },
+    { stage: "STAGE 02", title: "室内家具与陈设", state: "进行中", cls: "wip",
+      desc: "餐桌、椅子、窗帘、书架等家具逐件摆放，按房间划分功能区域。" },
+    { stage: "STAGE 03", title: "全局变量系统", state: "已完成", cls: "done",
+      desc: "已建 15 个全局变量：玩家理智、当前鬼类型、猎杀剩余时间、十字架次数、证据数、圣木生效、六项证据布尔等。" },
+    { stage: "STAGE 04", title: "阿斯旺行为树与触发器", state: "进行中", cls: "wip",
+      desc: "行为树骨架与 T1–T6 局部触发器同步推进，含鬼体闪烁、灯光闪烁的节奏触发，验收表逐条对。" },
+    { stage: "STAGE 05", title: "界面层", state: "进行中", cls: "wip",
+      desc: "实习生名片卡、难度面板、合约选择界面已出稿，重影与层级仍在调。" },
+    { stage: "STAGE 06", title: "等级与结算", state: "待开始", cls: "idle",
+      desc: "1→20 级经验需求表已排定，结算触发器与存档位尚未接入。" }
+  ];
+
+  const tl = document.getElementById("timeline");
+  tl.innerHTML = LOG.map(function (it) {
+    return '<div class="tl-item ' + it.cls + ' reveal">' +
+      '<div class="tl-head">' +
+        '<span class="tl-stage">' + it.stage + '</span>' +
+        '<span class="tl-title">' + it.title + '</span>' +
+        '<span class="tl-state">' + it.state + '</span>' +
+      '</div>' +
+      '<p class="tl-desc">' + it.desc + '</p>' +
+    '</div>';
+  }).join("");
+
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.animationDelay = (0.12 + Math.min(Math.max(idx, 0), 6) * 0.07) + "s";
+  });
+</script>
+
+</body>
+</html>
