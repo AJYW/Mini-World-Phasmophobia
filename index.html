@@ -1,840 +1,160 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>光 潮 - 官方下载站</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: "Microsoft YaHei", sans-serif;
-            background: #0a0a12;
-            color: #fff;
-            min-height: 100vh;
-            padding: 80px 20px 40px 20px;
-            position: relative;
-        }
-        #starCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
-        }
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 60px;
-            background: rgba(15, 15, 25, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #2a2a4a;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 30px;
-            z-index: 100;
-        }
-        .nav-logo {
-            font-size: 20px;
-            font-weight: bold;
-            background: linear-gradient(90deg, #00bcd4, #9c27b0, #ff4081);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .nav-right {
-            display: flex;
-            gap: 16px;
-        }
-        .nav-btn {
-            padding: 8px 20px;
-            border-radius: 6px;
-            background: transparent;
-            border: 1px solid #2a2a4a;
-            color: #ccc;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s;
-        }
-        .nav-btn:hover {
-            border-color: #00bcd4;
-            color: #00bcd4;
-        }
-        .theme-switch {
-            width: 50px;
-            height: 26px;
-            border-radius: 20px;
-            background: #333;
-            position: relative;
-            cursor: pointer;
-            border: 1px solid #2a2a4a;
-            transition: all 0.3s;
-        }
-        .theme-switch::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #ffffff;
-            transition: all 0.3s;
-        }
-        body.day-mode .theme-switch {
-            background: #87ceeb;
-        }
-        body.day-mode .theme-switch::after {
-            left: 26px;
-            background: #cccccc;
-        }
-        body.day-mode {
-            background: #e8f4fc;
-            color: #222;
-        }
-        body.day-mode .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            border-bottom: 1px solid #d0e0f0;
-        }
-        body.day-mode .nav-btn {
-            border-color: #ccc;
-            color: #555;
-        }
-        body.day-mode .version-card {
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid #d0e0f0;
-        }
-        body.day-mode #starCanvas {
-            background: linear-gradient(180deg, #e0f0ff 0%, #f5f9ff 100%);
-        }
-        body.day-mode .modal-content {
-            background: #fff;
-            color: #222;
-        }
-        .msg-board-page {
-            display: none;
-        }
-        .msg-board-page.active {
-            display: block;
-        }
-        .download-page.hidden {
-            display: none;
-        }
-        .msg-header {
-            text-align: center;
-            padding: 30px 20px;
-            background: rgba(30, 30, 60, 0.6);
-            border-radius: 16px;
-            margin-bottom: 24px;
-        }
-        .msg-header h2 {
-            font-size: 32px;
-            margin: 10px 0;
-        }
-        .msg-input-area {
-            background: #1a1a2e;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 24px;
-            border: 1px solid #2a2a4a;
-        }
-        .msg-input-row {
-            display: flex;
-            gap: 12px;
-            margin-top: 12px;
-            flex-wrap: wrap;
-        }
-        .msg-input-row input {
-            flex: 1;
-            min-width: 150px;
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid #333;
-            background: #0f0f1a;
-            color: #fff;
-            font-size: 14px;
-        }
-        .msg-send-btn {
-            padding: 10px 24px;
-            border-radius: 8px;
-            background: #1967d2;
-            color: #fff;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .msg-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 16px;
-        }
-        .msg-card {
-            background: #1a1a2e;
-            border-radius: 12px;
-            padding: 16px;
-            border: 1px solid #2a2a4a;
-        }
-        .msg-card-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .msg-user {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .msg-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: #1967d2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            color: #fff;
-        }
-        .msg-status {
-            font-size: 12px;
-            color: #ff9800;
-            background: rgba(255,152,0,0.1);
-            padding: 2px 8px;
-            border-radius: 10px;
-        }
-        .msg-content {
-            color: #ccc;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .subtitle {
-            text-align: center;
-            color: #888;
-            font-size: 15px;
-            margin-bottom: 40px;
-        }
-        .version-card {
-            background: #1a1a2e;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 16px;
-            border: 1px solid #2a2a4a;
-            transition: all 0.3s;
-        }
-        .version-card:hover {
-            border-color: #00bcd4;
-            transform: translateY(-2px);
-        }
-        .version-card.first {
-            border: 2px solid #4caf50;
-            background: linear-gradient(135deg, #1a1a2e 0%, #0f2027 100%);
-        }
-        .version-card.latest {
-            border: 2px solid #00bcd4;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-        }
-        .version-tag {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            margin-bottom: 12px;
-        }
-        .tag-first {
-            background: #4caf50;
-            color: #000;
-            font-weight: bold;
-        }
-        .tag-latest {
-            background: #00bcd4;
-            color: #000;
-            font-weight: bold;
-        }
-        .tag-old {
-            background: #333;
-            color: #999;
-        }
-        .version-name {
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-        .version-desc {
-            color: #aaa;
-            font-size: 14px;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-        .download-btn {
-            display: inline-block;
-            padding: 12px 32px;
-            background: linear-gradient(90deg, #00bcd4, #2196f3);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: opacity 0.3s;
-        }
-        .download-btn:hover {
-            opacity: 0.9;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 60px;
-            color: #555;
-            font-size: 13px;
-        }
-        .modal-mask {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.7);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 200;
-        }
-        .modal {
-            background: #1a1a2e;
-            border-radius: 12px;
-            padding: 30px;
-            max-width: 500px;
-            width: 90%;
-            border: 1px solid #2a2a4a;
-        }
-        .modal h3 {
-            font-size: 20px;
-            margin-bottom: 16px;
-            color: #00bcd4;
-        }
-        .modal p, .modal li {
-            color: #ccc;
-            line-height: 1.8;
-            font-size: 14px;
-        }
-        .modal ul {
-            padding-left: 20px;
-            margin: 10px 0;
-        }
-        .modal-close {
-            margin-top: 20px;
-            width: 100%;
-            padding: 10px;
-            background: #00bcd4;
-            color: #000;
-            border: none;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .modal-lg {
-            max-width: 760px;
-            width: 92%;
-        }
-        .bug-tabs {
-            display: flex;
-            gap: 10px;
-            margin: 16px 0;
-        }
-        .bug-tab {
-            padding: 8px 22px;
-            border-radius: 8px;
-            border: 1px solid #2a2a4a;
-            background: rgba(255,255,255,0.08);
-            color: #ccc;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .bug-tab:hover {
-            border-color: #00bcd4;
-            color: #fff;
-        }
-        .bug-tab.active {
-            background: #00bcd4;
-            color: #000;
-            border-color: #00bcd4;
-            font-weight: bold;
-        }
-        .bug-list {
-            max-height: 340px;
-            overflow-y: auto;
-            text-align: left;
-        }
-        .bug-item {
-            background: rgba(255,255,255,0.05);
-            padding: 12px 14px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        .bug-item-title {
-            font-weight: bold;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-        .bug-item-meta {
-            font-size: 12px;
-            opacity: 0.6;
-            margin-bottom: 6px;
-        }
-        .bug-item-desc {
-            font-size: 13px;
-            color: #ccc;
-            line-height: 1.6;
-        }
-        .bug-empty {
-            text-align: center;
-            opacity: 0.55;
-            padding: 30px 0;
-        }
-        body.day-mode .bug-tab {
-            border-color: #ccc;
-            background: rgba(0,0,0,0.05);
-            color: #555;
-        }
-        body.day-mode .bug-tab.active {
-            background: #00bcd4;
-            color: #fff;
-            border-color: #00bcd4;
-        }
-        body.day-mode .bug-item {
-            background: #f6f9ff;
-            border-color: #d0e0f0;
-        }
-        body.day-mode .bug-item-title {
-            color: #222;
-        }
-        body.day-mode .bug-item-desc {
-            color: #444;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恐鬼症 · 迷你世界复刻计划</title>
+<meta name="description" content="在迷你世界重建《恐鬼症》：核心机制、证据系统、鬼种图鉴、开发日志与制作资源。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
-    <canvas id="starCanvas"></canvas>
-    <nav class="navbar">
-        <div class="nav-logo">光 潮</div>
-        <div class="nav-right">
-            <button class="nav-btn" onclick="showMsgBoard()">留言板</button>
-            <button class="nav-btn" onclick="showContact()">联系作者</button>
-            <button class="nav-btn" onclick="showFeatures()">查看功能</button>
-            <button class="nav-btn" onclick="showJoinUs()">加入我们</button>
-            <button class="nav-btn" onclick="showBugs()">未处理bug</button>
-            <div class="theme-switch" onclick="toggleTheme()" title="切换白天/黑夜模式"></div>
-        </div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-txt">PHASMO<em>·</em>MC</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">核心机制</a>
+      <a href="evidence.html">证据系统</a>
+      <a href="ghosts.html">鬼种图鉴</a>
+      <a href="log.html">开发日志</a>
+      <a href="assets.html">制作资源</a>
     </nav>
+    <span class="nav-status"><i></i>开发中 v2.0</span>
+  </div>
+</header>
 
-    <div class="container">
-        <div class="download-page" id="downloadPage">
-        <p class="subtitle">多功能 · 音乐律动频谱 · 沉浸式桌面氛围(付费,CNY 1)</p>
+<main>
 
-        <div class="version-card first">
-            <span class="version-tag tag-first">推荐下载 · 解压即用</span>
-            <div class="version-name">v6.0.1 绿色版</div>
-            <div class="version-desc">
-                解压直接运行，无需安装，包含Gist云端卡密校验，后台管理完整功能，下载解压后直接双击ScreenBorderLight.exe即可使用。
-            </div>
-            <a href="https://gh-proxy.com/https://github.com/AJYW/screen-border-light-download/releases/download/v6.0.1/_v6.0.1_.zip" class="download-btn">高速下载（国内加速）</a>
-            <br><br>
-            <a href="https://github.com/AJYW/screen-border-light-download/releases/download/v6.0.1/_v6.0.1_.zip" class="download-btn" style="background:#444; font-size:14px; padding:8px 20px;">官方源备用下载</a>
-        </div>
-
-        <div class="version-card latest">
-            <span class="version-tag tag-latest">最新安装版</span>
-            <div class="version-name">v6.0.2 安装版</div>
-            <div class="version-desc">
-                修复音乐律动未开启时频谱条默认显示的问题，正规安装向导，下一步下一步安装，自动创建桌面快捷方式。
-            </div>
-            <a href="屏幕氛围灯_安装v6.0.2.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v6.0.1 安装版</div>
-            <div class="version-desc">接入Gist云端卡密系统，后台可查看卡密使用状态。</div>
-            <a href="屏幕氛围灯_安装v6.0.1.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v6.0.0 安装版</div>
-            <div class="version-desc">首次接入Gist云端卡密校验，商业化版本。</div>
-            <a href="屏幕氛围灯_安装v6.0.0.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v5.1.1 稳定版</div>
-            <div class="version-desc">稳定版，包含悬浮球面板、可拖动频谱条、换壁纸、官网导航、深浅色主题切换全部基础功能。</div>
-            <a href="屏幕氛围灯_安装v5.1.1.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v5.1.0</div>
-            <div class="version-desc">频谱条灵敏度自定义调节功能。</div>
-            <a href="屏幕氛围灯_安装v5.1.0.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v5.0.3</div>
-            <div class="version-desc">修复音乐律动卡顿问题，优化动画帧率。</div>
-            <a href="屏幕氛围灯_安装v5.0.3.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v5.0.2</div>
-            <div class="version-desc">修复频谱条跟随边框宽度位置错误问题。</div>
-            <a href="屏幕氛围灯_安装v5.0.2.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v5.0.1</div>
-            <div class="version-desc">悬浮球可折叠面板、可拖动面板位置。</div>
-            <a href="屏幕氛围灯_安装v5.0.1.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v5.0.0</div>
-            <div class="version-desc">开发者模式、授权文件保护功能加入。</div>
-            <a href="屏幕氛围灯_安装v5.0.0.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v4.1.1</div>
-            <div class="version-desc">换壁纸、安全官网导航功能加入。</div>
-            <a href="屏幕氛围灯_安装v4.1.1.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v4.1.0</div>
-            <div class="version-desc">深浅色主题切换功能。</div>
-            <a href="屏幕氛围灯_安装v4.1.0.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v4.0.4</div>
-            <div class="version-desc">修复面板拖动卡顿问题。</div>
-            <a href="屏幕氛围灯_安装v4.0.4.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v4.0.3</div>
-            <div class="version-desc">音乐律动灵敏度分左右独立调节。</div>
-            <a href="屏幕氛围灯_安装v4.0.3.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v4.0.2</div>
-            <div class="version-desc">修复频谱条一卡一卡动画不流畅问题。</div>
-            <a href="屏幕氛围灯_安装v4.0.2.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v4.0.1</div>
-            <div class="version-desc">频谱条顶部半透明渐变效果优化。</div>
-            <a href="屏幕氛围灯_安装v4.0.1.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="version-card">
-            <span class="version-tag tag-old">历史版本</span>
-            <div class="version-name">v4.0.0</div>
-            <div class="version-desc">大版本更新，音乐律动完整频谱效果加入。</div>
-            <a href="屏幕氛围灯_安装v4.0.0.exe" class="download-btn">下载安装包</a>
-        </div>
-
-        <div class="footer">
-            屏幕氛围灯(光 潮)4.0版本以上归档 · 1元激活使用 · 卡密联系作者购买
-        </div>
-        </div>
-
-        <div class="msg-board-page" id="msgBoardPage">
-            <div class="msg-header" style="background:linear-gradient(180deg, rgba(100,180,255,0.15), transparent);padding:40px;border-radius:16px;margin-bottom:24px;">
-                <div style="width:60px;height:60px;background:#4d8cff;border-radius:16px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;">💬</div>
-                <h2 style="text-align:center;margin:0 0 12px;">留言板</h2>
-                <p style="text-align:center;opacity:0.7;margin:0;">欢迎留言反馈问题、咨询购买、提功能建议，持续更新维护</p>
-            </div>
-            <div style="background:rgba(255,255,255,0.05);padding:20px;border-radius:12px;margin-bottom:24px;text-align:center;">
-                <p style="margin:0 0 16px;opacity:0.8;">点击下方按钮即可留言，留言自动显示在下方列表</p>
-                <button class="download-btn" onclick="window.open('https://github.com/AJYW/screen-border-light-download/issues/new','_blank')">发表留言</button>
-            </div>
-            <div class="msg-grid" id="msgGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
-                <div style="text-align:center;opacity:0.6;padding:40px;grid-column:1/-1;">留言加载中...</div>
-            </div>
-        </div>
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="kicker">MINI WORLD · UGC PROJECT <span>/</span> 项目主页</p>
+      <h1>
+        <img class="h1-logo" src="assets/phasmophobia-logo.png" alt="PHASMOPHOBIA" width="836" height="179">
+        <span class="h1-sub">迷你世界复刻计划</span>
+      </h1>
+      <p class="lead">把《恐鬼症》的三条主线搬进迷你世界：压低理智、搜集证据、判断鬼种，然后在猎杀里活着走出来。从一栋能搜、能躲、能被追到的房子开始。</p>
+      <div class="hero-cta">
+        <a class="btn" href="ghosts.html"><span>查看鬼种图鉴</span><span class="arrow">→</span></a>
+      </div>
     </div>
-
-    <div class="modal-mask" id="contactModal">
-        <div class="modal">
-            <h3>联系作者</h3>
-            <p>购买卡密、反馈问题、功能建议请联系：</p>
-            <ul>
-                <li>QQ：作者QQ号（待补充）</li>
-                <li>微信：作者微信号（待补充）</li>
-                <li>价格：激活仅需1元</li>
-            </ul>
-            <button class="modal-close" onclick="closeModal('contactModal')">关闭</button>
-        </div>
+    <div class="hero-visual">
+      <svg class="emf" viewBox="0 0 320 220" role="img" aria-label="EMF 探测器示意">
+        <circle class="ring" cx="160" cy="120" r="96" stroke-dasharray="2 7"/>
+        <circle class="ring" cx="160" cy="120" r="118" stroke-dasharray="2 9"/>
+        <line class="base" x1="34" y1="120" x2="286" y2="120"/>
+        <rect class="bar b1" x="58"  y="106" width="18" height="14"/>
+        <rect class="bar b2" x="96"  y="86"  width="18" height="34"/>
+        <rect class="bar b3" x="134" y="66"  width="18" height="54"/>
+        <rect class="bar b4" x="172" y="46"  width="18" height="74"/>
+        <rect class="bar b5" x="210" y="26"  width="18" height="94"/>
+        <text class="lbl" x="58"  y="140">1</text>
+        <text class="lbl" x="96"  y="140">2</text>
+        <text class="lbl" x="134" y="140">3</text>
+        <text class="lbl" x="172" y="140">4</text>
+        <text class="lbl" x="210" y="140">5</text>
+        <text class="lbl" x="34"  y="168" letter-spacing="3">EMF READER</text>
+      </svg>
     </div>
+  </section>
 
-    <div class="modal-mask" id="featureModal">
-        <div class="modal">
-            <h3>软件全部功能</h3>
-            <ul>
-                <li>屏幕边框渐变氛围灯，自由调节颜色、宽度、发光强度</li>
-                <li>音乐动感频谱律动，12根竖条跟随声音跳动，左右灵敏度独立调节</li>
-                <li>悬浮球面板，可拖动，一键展开/收起</li>
-                <li>自定义桌面壁纸功能，支持图片/视频</li>
-                <li>安全官网导航，直达Steam/酷狗/微信/QQ官方站点，防木马</li>
-                <li>深色/浅色主题切换</li>
-                <li>开发者模式（授权后可查看修改源代码）</li>
-                <li>正规安装向导，自动创建桌面快捷方式</li>
-            </ul>
-            <button class="modal-close" onclick="closeModal('featureModal')">关闭</button>
-        </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-k">地图版本</span><span class="stat-v">2.0</span><span class="stat-note">开发中</span></div>
+    <div class="stat"><span class="stat-k">工程体量</span><span class="stat-v">173.2<small>MB</small></span><span class="stat-note">本地存档</span></div>
+    <div class="stat"><span class="stat-k">鬼魂类型槽位</span><span class="stat-v">30</span><span class="stat-note">编号 00–29</span></div>
+    <div class="stat"><span class="stat-k">运行平台</span><span class="stat-v">PC V16</span><span class="stat-note">迷你世界</span></div>
+  </div>
+  <p class="id-strip">地图 ID <span>393170********</span><span class="tag">未上传 · 未审核</span></p>
+
+  <section class="sec" id="mechanics">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 class="sec-title">核心机制</h2>
+      <p class="sec-sub">从进门到撤离的完整循环：扛住理智、收集证据、躲避猎杀、活着把证据带出来。</p>
     </div>
-
-    <div class="modal-mask" id="joinModal">
-        <div class="modal">
-            <h3>加入我们</h3>
-            <p>欢迎加入屏幕边框氛围灯用户交流群：</p>
-            <ul>
-                <li>QQ群：QQ群号（待补充）</li>
-                <li>微信群：微信群二维码/群号（待补充）</li>
-            </ul>
-            <button class="modal-close" onclick="closeModal('joinModal')">关闭</button>
-        </div>
+    <div class="grid-2">
+      <article class="mcard reveal">
+        <div class="mcard-top"><span class="mcard-no">R-01</span><span class="mcard-k">SANITY</span></div>
+        <span class="mcard-v">100<em>起始理智</em></span>
+        <p class="mcard-d">理智随停留时间、鬼魂事件与黑暗缓慢下降。团队平均理智跌到 50% 及以下，就进入猎杀条件。</p>
+      </article>
+      <article class="mcard reveal">
+        <div class="mcard-top"><span class="mcard-no">R-02</span><span class="mcard-k">IDENTIFY</span></div>
+        <span class="mcard-v">收集<em>证据与特征</em></span>
+        <p class="mcard-d">七类证据每局固定出三项，先收齐；唯一例外是拟魂，它会额外显出一个假灵球，现场变成四项。缺口再用行为特征（移速、闪现、怕不怕盐）补，最后对照图鉴锁定。</p>
+      </article>
+      <article class="mcard reveal">
+        <div class="mcard-top"><span class="mcard-no">R-03</span><span class="mcard-k">EVADE</span></div>
+        <span class="mcard-v">躲避<em>鬼魂与溜鬼</em></span>
+        <p class="mcard-d">猎杀一起灯光闪烁、门自动锁死。钻躲藏点或绕走廊溜鬼都行——点内杀不了你，但鬼追到点会结束猎杀，换下一次开局 1 秒全图透视。</p>
+      </article>
+      <article class="mcard reveal">
+        <div class="mcard-top"><span class="mcard-no">R-04</span><span class="mcard-k">EXTRACT</span></div>
+        <span class="mcard-v">3<em>项证据活着带出</em></span>
+        <p class="mcard-d">回到车里提交这三项证据，合约才算完成。死在屋里证据带不走，报酬按是否存活、判断是否正确结算。</p>
+      </article>
     </div>
+  </section>
 
-    <div class="modal-mask" id="bugModal">
-        <div class="modal modal-lg">
-            <h3>未处理 Bug</h3>
-            <div class="bug-tabs">
-                <button class="bug-tab active" id="bugTabApp" onclick="switchBugTab('app', this)">软件 Bug</button>
-                <button class="bug-tab" id="bugTabWeb" onclick="switchBugTab('web', this)">网站 Bug</button>
-            </div>
-            <div class="bug-list" id="bugAppList">
-                <div class="bug-empty">暂无未处理的软件 Bug</div>
-            </div>
-            <div class="bug-list" id="bugWebList" style="display:none;">
-                <div class="bug-empty">暂无未处理的网站 Bug</div>
-            </div>
-            <button class="modal-close" onclick="closeModal('bugModal')">关闭</button>
-        </div>
+  <section class="sec" id="more">
+    <div class="sec-head">
+      <span class="sec-no">MORE</span>
+      <h2 class="sec-title">内容分区</h2>
+      <p class="sec-sub">图鉴、证据、日志、资源都拆成了独立页，点进去看。</p>
     </div>
+    <div class="entry-grid">
+      <a class="entry reveal" href="evidence.html">
+        <span class="entry-no">02 / EVIDENCE</span>
+        <span class="entry-t">证据系统</span>
+        <span class="entry-d">七类证据的判定标准与实际测法，以及每局抽三证据的抽取规则。</span>
+        <span class="entry-arrow">进入 →</span>
+      </a>
+      <a class="entry reveal" href="ghosts.html">
+        <span class="entry-no">03 / GHOSTS</span>
+        <span class="entry-t">鬼种图鉴</span>
+        <span class="entry-d">官方 30 种，编号 00–29 与游戏内一致，中文名对齐官方简中。</span>
+        <span class="entry-arrow">进入 →</span>
+      </a>
+      <a class="entry reveal" href="log.html">
+        <span class="entry-no">04 / DEVLOG</span>
+        <span class="entry-t">开发日志</span>
+        <span class="entry-d">按搭建阶段记录，能看出现在卡在哪一步。</span>
+        <span class="entry-arrow">进入 →</span>
+      </a>
+      <a class="entry reveal" href="assets.html">
+        <span class="entry-no">05 / ASSETS</span>
+        <span class="entry-t">制作资源</span>
+        <span class="entry-d">剧本、触发器方案、脚本与素材清单。</span>
+        <span class="entry-arrow">进入 →</span>
+      </a>
+    </div>
+  </section>
 
-    <script>
-        function showContact() {
-            document.getElementById('contactModal').style.display = 'flex';
-        }
-        function showFeatures() {
-            document.getElementById('featureModal').style.display = 'flex';
-        }
-        function showJoinUs() {
-            document.getElementById('joinModal').style.display = 'flex';
-        }
-        function showBugs() {
-            document.getElementById('bugModal').style.display = 'flex';
-        }
-        function switchBugTab(tab, btn) {
-            document.getElementById('bugTabApp').classList.remove('active');
-            document.getElementById('bugTabWeb').classList.remove('active');
-            btn.classList.add('active');
-            document.getElementById('bugAppList').style.display = tab === 'app' ? 'block' : 'none';
-            document.getElementById('bugWebList').style.display = tab === 'web' ? 'block' : 'none';
-        }
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
-        let isDay = false;
-        function toggleTheme() {
-            isDay = !isDay;
-            document.body.classList.toggle('day-mode', isDay);
-            // 切换星星颜色
-            starColor = isDay ? 'rgba(100, 150, 200,' : 'rgba(255, 255, 255,';
-        }
+</main>
 
-        function showMsgBoard() {
-            document.getElementById('downloadPage').classList.add('hidden');
-            document.getElementById('msgBoardPage').classList.add('active');
-            loadMsgs();
-        }
-        // 点logo回下载页
-        document.querySelector('.nav-logo').onclick = function() {
-            document.getElementById('downloadPage').classList.remove('hidden');
-            document.getElementById('msgBoardPage').classList.remove('active');
-        }
-        async function sendMsg() {
-            const name = document.getElementById('msgName').value.trim() || '游客#' + Math.floor(Math.random()*9000+1000);
-            const text = document.getElementById('msgText').value.trim();
-            if (!text) { alert('留言内容不能为空'); return; }
-            const url = `https://github.com/AJYW/screen-border-light-download/issues/new?title=用户留言：${encodeURIComponent(name)}&body=${encodeURIComponent(text)}`;
-            window.open(url, '_blank');
-            alert('已自动打开留言页，点页面下方的绿色Submit按钮即可提交留言');
-            document.getElementById('msgText').value = '';
-        }
-        async function loadMsgs() {
-            const grid = document.getElementById('msgGrid');
-            grid.innerHTML = '<div style="text-align:center;opacity:0.6;padding:40px;grid-column:1/-1;">留言加载中...</div>';
-            try {
-                let res = await fetch('https://api.github.com/repos/AJYW/screen-border-light-download/issues?state=open&per_page=50&t=' + Date.now());
-                let issues = await res.json();
-                let html = '';
-                const colors = ['#4d8cff','#ff6b6b','#51cf66','#ffd43b','#cc5de8','#22b8cf','#ff922b'];
-                issues.forEach((issue,i) => {
-                    let replied = issue.comments > 0;
-                    let body = issue.body || issue.title;
-                    html += `<div style="background:rgba(255,255,255,0.06);padding:16px;border-radius:12px;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                            <div style="display:flex;align-items:center;gap:10px;">
-                                <div style="width:32px;height:32px;border-radius:8px;background:${colors[i%colors.length]};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;">${issue.user.login[0].toUpperCase()}</div>
-                                <div>
-                                    <div style="font-weight:bold;">${issue.user.login}</div>
-                                    <div style="font-size:11px;opacity:0.6;">${new Date(issue.created_at).toLocaleString('zh-CN')}</div>
-                                </div>
-                            </div>
-                            <span style="font-size:12px;padding:2px 8px;border-radius:10px;background:${replied?'rgba(76,175,80,0.2)':'rgba(255,152,0,0.2)'};color:${replied?'#4caf50':'#ff9800'};">${replied?'已回复':'待处理'}</span>
-                        </div>
-                        <div style="opacity:0.95;line-height:1.5;">${body}</div>
-                        <div style="margin-top:10px;">${replied ? `<button onclick="loadReplies(${issue.number})" style="cursor:pointer;background:rgba(77,140,255,0.15);color:#4d8cff;border:none;padding:6px 14px;border-radius:8px;font-size:13px;">查看回复（${issue.comments}）</button>` : '<span style="font-size:12px;opacity:0.45;">暂无回复</span>'}</div>
-                        <div id="replyBox_${issue.number}" style="display:none;margin-top:10px;border-top:1px dashed rgba(255,255,255,0.12);padding-top:10px;font-size:13px;"></div>
-                    </div>`;
-                });
-                grid.innerHTML = html || '<div style="text-align:center;opacity:0.6;padding:40px;grid-column:1/-1;">暂无留言，快来抢沙发~</div>';
-            } catch(e) {
-                grid.innerHTML = '<div style="text-align:center;opacity:0.6;padding:40px;grid-column:1/-1;">留言加载失败，请刷新重试</div>';
-            }
-        }
-        // 站内直接加载某条留言的回复，不跳转GitHub
-        async function loadReplies(num) {
-            const box = document.getElementById('replyBox_' + num);
-            if (!box) return;
-            if (box.dataset.loaded) {
-                box.style.display = box.style.display === 'none' ? 'block' : 'none';
-                return;
-            }
-            box.style.display = 'block';
-            box.innerHTML = '<div style="opacity:0.6;padding:4px 0;">回复加载中...</div>';
-            try {
-                let res = await fetch('https://api.github.com/repos/AJYW/screen-border-light-download/issues/' + num + '/comments?t=' + Date.now());
-                let comments = await res.json();
-                if (!Array.isArray(comments) || comments.length === 0) {
-                    box.innerHTML = '<div style="opacity:0.6;padding:4px 0;">暂无回复</div>';
-                } else {
-                    box.innerHTML = comments.map(c => `
-                        <div style="background:rgba(255,255,255,0.05);padding:10px;border-radius:8px;margin-bottom:8px;">
-                            <div style="font-weight:bold;opacity:0.85;margin-bottom:4px;">${c.user.login} <span style="font-weight:normal;font-size:11px;opacity:0.55;">${new Date(c.created_at).toLocaleString('zh-CN')}</span></div>
-                            <div style="opacity:0.95;line-height:1.5;">${c.body || ''}</div>
-                        </div>`).join('');
-                }
-                box.dataset.loaded = '1';
-            } catch(e) {
-                box.innerHTML = '<div style="opacity:0.6;padding:4px 0;">回复加载失败，请刷新重试</div>';
-            }
-        }
+<footer>
+  <div class="foot-in">
+    <div class="foot-l">
+      <span class="foot-brand">PHASMO<em>·</em>MC</span>
+      <span class="foot-txt">迷你世界 UGC 项目 · 非官方作品，与《恐鬼症》原作及迷你世界官方无隶属关系</span>
+    </div>
+    <div class="foot-r">
+      <span>GitHub Pages · 纯静态多页</span><br>
+      <span>无外部依赖 · 可直接部署</span>
+    </div>
+  </div>
+</footer>
 
-        // 星空粒子动画
-        const canvas = document.getElementById('starCanvas');
-        const ctx = canvas.getContext('2d');
-        let stars = [];
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        let starColor = 'rgba(255, 255, 255,';
+<script>
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.animationDelay = (0.12 + Math.min(Math.max(idx, 0), 6) * 0.07) + "s";
+  });
+</script>
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        // 创建星星
-        for (let i = 0; i < 249; i++) {
-            stars.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                radius: Math.random() * 1.5 + 0.5,
-                speedX: (Math.random() - 0.5) * 0.3,
-                speedY: (Math.random() - 0.5) * 0.3,
-                opacity: Math.random() * 0.8 + 0.2
-            });
-        }
-
-        // 鼠标跟随星星：10个小星星，带拖尾
-        for (let i = 0; i < 1; i++) {
-            stars.push({
-                x: mouseX,
-                y: mouseY,
-                radius: Math.random() * 1 + 0.5,
-                speedX: 0,
-                speedY: 0,
-                opacity: 0.8 - i * 0.06,
-                followMouse: true,
-                trailIndex: i
-            });
-        }
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        function animateStars() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            stars.forEach((star, index) => {
-                // 普通星星漂移
-                if (!star.followMouse) {
-                    star.x += star.speedX;
-                    star.y += star.speedY;
-                    if (star.x < 0) star.x = canvas.width;
-                    if (star.x > canvas.width) star.x = 0;
-                    if (star.y < 0) star.y = canvas.height;
-                    if (star.y > canvas.height) star.y = 0;
-                } else {
-                    // 跟随鼠标：越靠后的星星跟随越慢，形成0.2-0.35秒延迟拖尾
-                    const followSpeed = 0.02 + (1 - star.trailIndex) * 0.005;
-                    star.x += (mouseX - star.x) * followSpeed;
-                    star.y += (mouseY - star.y) * followSpeed;
-                }
-
-                // 闪烁效果
-                const flicker = star.opacity + Math.sin(Date.now() * 0.002 + index) * 0.2;
-                
-                ctx.beginPath();
-                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `${starColor} ${flicker})`;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = isDay ? '#87ceeb' : '#fff';
-                ctx.fill();
-            });
-
-            requestAnimationFrame(animateStars);
-        }
-        animateStars();
-    </script>
 </body>
 </html>
