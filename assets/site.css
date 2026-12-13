@@ -70,13 +70,13 @@
     content:"";
     position:fixed;inset:0;z-index:0;pointer-events:none;
     background-image:
-      linear-gradient(rgba(62,224,143,.06) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(62,224,143,.06) 1px,transparent 1px),
+      linear-gradient(rgba(62,224,143,.2) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(62,224,143,.2) 1px,transparent 1px),
       linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
       linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:36px 36px,36px 36px,72px 72px,72px 72px;
-    -webkit-mask-image:radial-gradient(ellipse 105% 96% at 50% 0%,#000 42%,transparent 100%);
-    mask-image:radial-gradient(ellipse 105% 96% at 50% 0%,#000 42%,transparent 100%);
+    background-size:24px 24px,24px 24px,72px 72px,72px 72px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,.6) 90%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,.6) 90%,transparent 100%);
   }
   /* 底板：两层极淡幽绿雾，极慢漂移 + 呼吸，纯 transform 合成，不重绘 */
   body::after{
