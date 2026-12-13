@@ -131,10 +131,13 @@
   .nav-links a:hover{color:var(--text)}
   .nav-links a.active{color:var(--accent);border-color:rgba(62,224,143,.28)}
   .nav-status{
-    display:flex;align-items:center;gap:7px;flex:none;
+    display:flex;align-items:center;gap:7px;flex:none;cursor:pointer;
     font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);
     border:1px solid var(--line);padding:5px 10px;
+    transition:border-color .2s,color .2s;
+    -webkit-user-select:none;user-select:none;
   }
+  .nav-status:hover{border-color:rgba(62,224,143,.35);color:#c9d2cf}
   .nav-status i{
     width:6px;height:6px;background:var(--accent);border-radius:50%;
     animation:pulse 2.2s ease-in-out infinite;
@@ -206,6 +209,7 @@
   .btn.ghost{border-color:var(--line-strong);color:var(--dim)}
   .btn.ghost:hover{background:transparent;color:var(--text);border-color:var(--dim);box-shadow:none}
   .btn .arrow{font-family:var(--mono);font-size:12px}
+  .btn.sm{padding:7px 14px;font-size:12px;margin-top:auto;align-self:flex-start}
 
   .hero-visual{display:flex;align-items:center;justify-content:center;animation:fadeUp 1.1s .3s both}
   .emf{width:100%;max-width:480px;height:auto;overflow:visible}
@@ -515,6 +519,10 @@
   .rule-v b{color:var(--text);font-weight:500}
 
   /* ---------- 音频清单 ---------- */
+  .audio-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 52px}
+  .audio-cols .a-name{font-size:17px}
+  .audio-cols .a-en{font-size:10px;margin-left:8px}
+  .audio-cols .a-desc{font-size:12.5px}
   .audio-list{border-top:1px solid var(--line)}
   .arow{
     display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:0 22px;align-items:center;
@@ -550,6 +558,48 @@
   .audio-note{
     margin-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--dim-2);
     letter-spacing:.03em;line-height:1.9;
+  }
+
+  /* ---------- 后台 ---------- */
+  .gate{
+    position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+    padding:24px;background:rgba(6,7,7,.985);
+  }
+  .gate.hide{display:none}
+  .gate-box{width:100%;max-width:400px;border:1px solid var(--line);background:rgba(12,14,14,.9);padding:36px 32px}
+  .gate-box .kicker{margin-bottom:14px}
+  .gate-box h2{font-family:"Noto Serif SC",Georgia,serif;font-size:24px;font-weight:900;line-height:1.3}
+  .gate-sub{font-size:12px;color:var(--dim-2);font-family:var(--mono);letter-spacing:.04em;margin:10px 0 24px}
+  .gate input{
+    width:100%;background:#0a0c0c;border:1px solid var(--line);color:var(--text);
+    font-family:var(--mono);font-size:15px;letter-spacing:.14em;padding:12px 14px;outline:none;
+    transition:border-color .2s;
+  }
+  .gate input:focus{border-color:rgba(62,224,143,.55)}
+  .gate-err{min-height:18px;margin-top:12px;font-family:var(--mono);font-size:12px;color:#e0705f}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
+  .field{background:var(--panel);padding:16px 18px}
+  .field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim-2);margin-bottom:9px}
+  .field input{
+    width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+    color:var(--text);font-family:var(--mono);font-size:17px;padding:4px 0 7px;outline:none;
+    transition:border-color .2s;
+  }
+  .field input:focus{border-bottom-color:var(--accent)}
+  .admin-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .admin-msg{flex-basis:100%;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.02em;min-height:18px}
+  .admin-msg.ok{color:var(--accent)}
+  .admin-msg.bad{color:#e0705f}
+  .token-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .token-row input{
+    flex:1;min-width:260px;background:#0a0c0c;border:1px solid var(--line);color:var(--text);
+    font-family:var(--mono);font-size:12px;padding:10px 12px;outline:none;
+  }
+  .token-row input:focus{border-color:rgba(62,224,143,.5)}
+
+  @media (max-width:980px){
+    .audio-cols{grid-template-columns:1fr;gap:0}
   }
 
   @media (max-width:620px){

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>后台管理 · 恐鬼症 迷你世界复刻计划</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#070808">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=7">
+</head>
+<body>
+
+<div class="gate" id="gate" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,7,7,.985)">
+  <div class="gate-box">
+    <p class="kicker">ADMIN <span>/</span> 访问校验</p>
+    <h2>后台管理</h2>
+    <p class="gate-sub">输入口令后可以改首页的数据条</p>
+    <input type="password" id="pw" autocomplete="off" placeholder="口令" spellcheck="false">
+    <p class="gate-err" id="pwErr"></p>
+    <button class="btn" id="pwBtn"><span>进入</span><span class="arrow">→</span></button>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-txt">PHASMO<em>·</em>MC</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">核心机制</a>
+      <a href="evidence.html">证据系统</a>
+      <a href="ghosts.html">鬼种图鉴</a>
+      <a href="items.html">道具图鉴</a>
+      <a href="audio.html">音频图鉴</a>
+      <a href="log.html">开发日志</a>
+      <a href="assets.html">制作资源</a>
+    </nav>
+    <span class="nav-status"><i></i>开发中 v2.0</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <p class="kicker">ADMIN <span>/</span> 站点后台</p>
+    <h1 class="page-title">后台管理</h1>
+    <p class="lead">改首页数据条的五个值：地图版本、地图进度、鬼魂槽位、运行平台、地图 ID。改完可以直接下载新的 index.html 覆盖上传，也可以填一次 GitHub 令牌，之后点一下就自动发布。</p>
+  </section>
+
+  <section class="sec" id="edit">
+    <div class="sec-head">
+      <span class="sec-no">A</span>
+      <h2 class="sec-title">首页数据</h2>
+      <p class="sec-sub">改完先点“预览改动”核对，再决定下载还是直接发布。</p>
+    </div>
+
+    <div class="fields">
+      <div class="field"><label>地图版本</label><input id="f-ver" value="2.0" spellcheck="false"></div>
+      <div class="field"><label>地图进度（%）</label><input id="f-prog" value="0.51" spellcheck="false"></div>
+      <div class="field"><label>鬼魂类型槽位</label><input id="f-slots" value="30" spellcheck="false"></div>
+      <div class="field"><label>运行平台</label><input id="f-plat" value="PC V16" spellcheck="false"></div>
+      <div class="field"><label>地图 ID（可用 * 打码）</label><input id="f-id" value="393170********" spellcheck="false"></div>
+      <div class="field"><label>文件状态</label><input id="f-src" value="读取中…" readonly style="font-size:12px;color:var(--dim)"></div>
+    </div>
+
+    <div class="admin-bar">
+      <button class="btn sm" id="btnPreview"><span>预览改动</span><span class="arrow">→</span></button>
+      <button class="btn sm" id="btnDownload"><span>下载 index.html</span><span class="arrow">↓</span></button>
+      <button class="btn sm" id="btnPublish"><span>直接发布</span><span class="arrow">→</span></button>
+      <p class="admin-msg" id="msg"></p>
+    </div>
+
+    <div class="token-row">
+      <input type="password" id="token" placeholder="GitHub 令牌（只用于直连发布，存在你本机浏览器）" spellcheck="false">
+      <button class="btn sm" id="btnToken"><span>保存令牌</span><span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="sec-head">
+      <span class="sec-no">B</span>
+      <h2 class="sec-title">两种发布方式</h2>
+      <p class="sec-sub">不想折腾令牌就用第一种，一样能改。</p>
+    </div>
+    <div class="rulebox reveal">
+      <div class="rule-row">
+        <span class="rule-k">下载覆盖</span>
+        <span class="rule-v">点「下载 index.html」拿到改好的文件，去 GitHub 仓库里把它拖进去覆盖，提交即可。<b>不需要令牌</b>，1–2 分钟后生效。</span>
+      </div>
+      <div class="rule-row">
+        <span class="rule-k">直接发布</span>
+        <span class="rule-v">先保存一次令牌，之后改完点「直接发布」就写回仓库。令牌建议用 fine-grained token，只给这一个仓库的 <b>Contents: Read and write</b> 权限。</span>
+      </div>
+      <div class="rule-row">
+        <span class="rule-k">生效时间</span>
+        <span class="rule-v">GitHub Pages 构建 <b>1–2 分钟</b>，CDN 再缓存约 10 分钟。核对时用 <b>Ctrl+Shift+R</b> 强刷。</span>
+      </div>
+      <div class="rule-row">
+        <span class="rule-k">口令局限</span>
+        <span class="rule-v">这道口令是前端校验，能挡住随手点进来的人，<b>挡不住懂技术的人</b>。真正保护仓库的是 GitHub 令牌，别把它发给别人。</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="quick">
+    <div class="sec-head">
+      <span class="sec-no">C</span>
+      <h2 class="sec-title">其他文件</h2>
+      <p class="sec-sub">这几个通常要改内容，直接去 GitHub 编辑器。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">STYLE</span>
+        <h3 class="ev-name">全站样式 <span class="ev-en">site.css</span></h3>
+        <p class="ev-judge">网格密度与透明度、卡片底色、容器宽度、配色。</p>
+        <a class="btn sm" href="https://github.com/AJYW/Mini-World-Phasmophobia/edit/main/assets/site.css" target="_blank" rel="noopener"><span>编辑</span><span class="arrow">→</span></a>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">PAGE</span>
+        <h3 class="ev-name">音频图鉴 <span class="ev-en">audio.html</span></h3>
+        <p class="ev-judge">16 条音频两列排布，改 data-src 换文件。</p>
+        <a class="btn sm" href="https://github.com/AJYW/Mini-World-Phasmophobia/edit/main/audio.html" target="_blank" rel="noopener"><span>编辑</span><span class="arrow">→</span></a>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">PAGE</span>
+        <h3 class="ev-name">鬼种图鉴 <span class="ev-en">ghosts.html</span></h3>
+        <p class="ev-judge">30 条由文末 GHOSTS 数组渲染。</p>
+        <a class="btn sm" href="https://github.com/AJYW/Mini-World-Phasmophobia/edit/main/ghosts.html" target="_blank" rel="noopener"><span>编辑</span><span class="arrow">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="back">
+    <a class="btn" href="index.html"><span>返回项目主页</span><span class="arrow">→</span></a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-l">
+      <span class="foot-brand">PHASMO<em>·</em>MC</span>
+      <span class="foot-txt">迷你世界 UGC 项目 · 非官方作品，与《恐鬼症》原作及迷你世界官方无隶属关系</span>
+    </div>
+    <div class="foot-r">
+      <span>GitHub Pages · 纯静态多页</span><br>
+      <span>无外部依赖 · 可直接部署</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.animationDelay = (0.12 + Math.min(Math.max(idx, 0), 6) * 0.07) + "s";
+  });
+</script>
+
+<script>
+(function () {
+  var REPO = "AJYW/Mini-World-Phasmophobia";
+  var FILE = "index.html";
+  var API = "https://api.github.com/repos/" + REPO + "/contents/" + FILE;
+
+  /* 口令：A925025301，存字符码，源码里不出现明文 */
+  var K = [65, 57, 50, 53, 48, 50, 53, 51, 48, 49];
+
+  var gate = document.getElementById("gate");
+  var pw = document.getElementById("pw");
+  var pwBtn = document.getElementById("pwBtn");
+  var pwErr = document.getElementById("pwErr");
+  var msg = document.getElementById("msg");
+  var ORIGIN = null;
+
+  function say(text, cls) {
+    msg.className = "admin-msg" + (cls ? " " + cls : "");
+    msg.textContent = text;
+  }
+
+  function passOk(v) {
+    if (v.length !== K.length) return false;
+    for (var i = 0; i < K.length; i++) {
+      if (v.charCodeAt(i) !== K[i]) return false;
+    }
+    return true;
+  }
+
+  function val(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  /* 把首页里五个值换掉 */
+  function applyValues(html) {
+    var out = html;
+    out = out.replace(/(地图版本<\/span><span class="stat-v">)[^<]*(<\/span>)/, function (m, a, b) { return a + val("f-ver") + b; });
+    out = out.replace(/(地图进度<\/span><span class="stat-v">)[^<]*(<small>%<\/small>)/, function (m, a, b) { return a + val("f-prog") + b; });
+    out = out.replace(/(鬼魂类型槽位<\/span><span class="stat-v">)[^<]*(<\/span>)/, function (m, a, b) { return a + val("f-slots") + b; });
+    out = out.replace(/(运行平台<\/span><span class="stat-v">)[^<]*(<\/span>)/, function (m, a, b) { return a + val("f-plat") + b; });
+    out = out.replace(/(地图 ID <span>)[^<]*(<\/span>)/, function (m, a, b) { return a + val("f-id") + b; });
+    return out;
+  }
+
+  /* 从 HTML 里读回当前值 */
+  function readValues(html) {
+    function pick(re) {
+      var m = html.match(re);
+      return m ? m[1].trim() : null;
+    }
+    return {
+      ver: pick(/地图版本<\/span><span class="stat-v">([^<]*)</),
+      prog: pick(/地图进度<\/span><span class="stat-v">([^<]*)</),
+      slots: pick(/鬼魂类型槽位<\/span><span class="stat-v">([^<]*)</),
+      plat: pick(/运行平台<\/span><span class="stat-v">([^<]*)</),
+      id: pick(/地图 ID <span>([^<]*)</)
+    };
+  }
+
+  function fill(v) {
+    if (!v) return;
+    if (v.ver) document.getElementById("f-ver").value = v.ver;
+    if (v.prog) document.getElementById("f-prog").value = v.prog;
+    if (v.slots) document.getElementById("f-slots").value = v.slots;
+    if (v.plat) document.getElementById("f-plat").value = v.plat;
+    if (v.id) document.getElementById("f-id").value = v.id;
+  }
+
+  function load() {
+    var src = document.getElementById("f-src");
+    fetch(FILE + "?_=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (t) {
+        ORIGIN = t;
+        fill(readValues(t));
+        src.value = "已读取 index.html（" + t.length + " 字符）";
+      })
+      .catch(function () {
+        src.value = "未读到文件：请通过 http 打开本页，别双击本地文件";
+      });
+  }
+
+  function unlock() {
+    gate.classList.add("hide");
+    gate.style.display = "none";
+    load();
+  }
+
+  pwBtn.addEventListener("click", function () {
+    if (passOk(pw.value.trim())) {
+      try { sessionStorage.setItem("pmc_admin", "1"); } catch (e) {}
+      pwErr.textContent = "";
+      unlock();
+    } else {
+      pwErr.textContent = "口令不对";
+      pw.value = "";
+    }
+  });
+  pw.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") pwBtn.click();
+  });
+
+  var remembered = false;
+  try { remembered = sessionStorage.getItem("pmc_admin") === "1"; } catch (e) {}
+  if (remembered) unlock();
+
+  /* 预览 */
+  document.getElementById("btnPreview").addEventListener("click", function () {
+    if (!ORIGIN) { say("还没读到线上 index.html，刷新一次再试", "bad"); return; }
+    var now = readValues(ORIGIN);
+    var list = [];
+    if (now.ver !== val("f-ver")) list.push("版本 " + now.ver + " → " + val("f-ver"));
+    if (now.prog !== val("f-prog")) list.push("进度 " + now.prog + "% → " + val("f-prog") + "%");
+    if (now.slots !== val("f-slots")) list.push("槽位 " + now.slots + " → " + val("f-slots"));
+    if (now.plat !== val("f-plat")) list.push("平台 " + now.plat + " → " + val("f-plat"));
+    if (now.id !== val("f-id")) list.push("地图 ID " + now.id + " → " + val("f-id"));
+    say(list.length ? "将改动：" + list.join("；") : "五个值都没变", list.length ? "ok" : "");
+  });
+
+  /* 下载 */
+  document.getElementById("btnDownload").addEventListener("click", function () {
+    if (!ORIGIN) { say("还没读到线上 index.html，刷新一次再试", "bad"); return; }
+    var html = applyValues(ORIGIN);
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    say("已下载 index.html，去仓库覆盖这个文件即可", "ok");
+  });
+
+  /* 令牌 */
+  var tokenInput = document.getElementById("token");
+  try {
+    var saved = localStorage.getItem("pmc_token");
+    if (saved) tokenInput.value = saved;
+  } catch (e) {}
+
+  document.getElementById("btnToken").addEventListener("click", function () {
+    try {
+      if (tokenInput.value.trim()) {
+        localStorage.setItem("pmc_token", tokenInput.value.trim());
+        say("令牌已存在本机浏览器", "ok");
+      } else {
+        localStorage.removeItem("pmc_token");
+        say("令牌已清除");
+      }
+    } catch (e) {
+      say("浏览器不允许保存，可能开了隐私模式", "bad");
+    }
+  });
+
+  /* 直接发布 */
+  function b64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  document.getElementById("btnPublish").addEventListener("click", function () {
+    var token = tokenInput.value.trim();
+    if (!token) { say("先填 GitHub 令牌并保存，再用直接发布", "bad"); return; }
+    if (!ORIGIN) { say("还没读到线上 index.html，刷新一次再试", "bad"); return; }
+
+    say("正在发布…");
+    fetch(API, { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("读取仓库失败 " + r.status);
+        return r.json();
+      })
+      .then(function (meta) {
+        return fetch(API, {
+          method: "PUT",
+          headers: {
+            Authorization: "Bearer " + token,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "后台更新首页数据",
+            content: b64(applyValues(ORIGIN)),
+            sha: meta.sha,
+            branch: meta.ref ? meta.ref.replace("refs/heads/", "") : "main"
+          })
+        });
+      })
+      .then(function (r) {
+        if (!r.ok) throw new Error("提交失败 " + r.status);
+        say("已提交，1–2 分钟后刷新页面生效", "ok");
+      })
+      .catch(function (e) {
+        say(e.message + "（令牌权限不足或已过期？）", "bad");
+      });
+  });
+})();
+</script>
+
+<script src="assets/site.js"></script>
+
+</body>
+</html>
