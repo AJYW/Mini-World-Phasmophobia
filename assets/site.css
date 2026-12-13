@@ -56,6 +56,7 @@
   body::-webkit-scrollbar,
   *::-webkit-scrollbar{width:0;height:0;display:none}
   body{
+    position:relative;
     background:transparent;
     color:var(--text);
     font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -68,15 +69,15 @@
   /* 细网格底纹，替代噪点 */
   body::before{
     content:"";
-    position:fixed;inset:0;z-index:0;pointer-events:none;
+    position:absolute;inset:0;z-index:-1;pointer-events:none;
     background-image:
-      linear-gradient(rgba(62,224,143,.2) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(62,224,143,.2) 1px,transparent 1px),
+      linear-gradient(rgba(62,224,143,.15) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(62,224,143,.15) 1px,transparent 1px),
       linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
       linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
     background-size:24px 24px,24px 24px,72px 72px,72px 72px;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,.6) 90%,transparent 100%);
-    mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,.6) 90%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 90%,rgba(0,0,0,.55) 96%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 90%,rgba(0,0,0,.55) 96%,transparent 100%);
   }
   /* 底板：两层极淡幽绿雾，极慢漂移 + 呼吸，纯 transform 合成，不重绘 */
   body::after{
