@@ -16,6 +16,7 @@
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   /* 隐藏滚动条但保留滚动能力（Firefox / 老 Edge / WebKit） */
   html{
+    background:var(--bg);
     scroll-behavior:smooth;
     scrollbar-width:none;
     -ms-overflow-style:none;
@@ -24,7 +25,7 @@
   body::-webkit-scrollbar,
   *::-webkit-scrollbar{width:0;height:0;display:none}
   body{
-    background:var(--bg);
+    background:transparent;
     color:var(--text);
     font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     font-weight:400;
@@ -43,6 +44,21 @@
     background-size:72px 72px;
     -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
     mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+  }
+  /* 底板：两层极淡幽绿雾，极慢漂移 + 呼吸，纯 transform 合成，不重绘 */
+  body::after{
+    content:"";
+    position:fixed;inset:-18%;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(50% 44% at 22% 20%,rgba(126,205,176,.09),transparent 72%),
+      radial-gradient(46% 40% at 80% 78%,rgba(62,224,143,.07),transparent 72%);
+    animation:fogDrift 20s ease-in-out infinite alternate;
+    will-change:transform,opacity;
+  }
+  @keyframes fogDrift{
+    0%{transform:translate3d(-2%,-1%,0) scale(1);opacity:.6}
+    50%{opacity:1}
+    100%{transform:translate3d(3%,2%,0) scale(1.09);opacity:.7}
   }
   ::selection{background:var(--accent);color:#04120b}
   a{color:inherit;text-decoration:none}
