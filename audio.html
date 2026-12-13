@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音频图鉴 · 恐鬼症 迷你世界复刻计划</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#070808">
+<meta name="description" content="恐鬼症复刻版的音频清单：鬼魂音效、设备反馈、环境氛围与系统音乐。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=3">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-txt">PHASMO<em>·</em>MC</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">核心机制</a>
+      <a href="evidence.html">证据系统</a>
+      <a href="ghosts.html">鬼种图鉴</a>
+      <a href="items.html">道具图鉴</a>
+      <a href="audio.html" class="active">音频图鉴</a>
+      <a href="log.html">开发日志</a>
+      <a href="assets.html">制作资源</a>
+    </nav>
+    <span class="nav-status"><i></i>开发中 v2.0</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <p class="kicker">AUDIO <span>/</span> 声音清单</p>
+    <h1 class="page-title">音频图鉴</h1>
+    <p class="lead">恐鬼症一半的恐怖来自声音：哪间房有脚步、心跳什么时候开始变快、门是自己关上还是被推的。这一页把需要的声音按用途拆开，写明触发条件和播放规则，素材名和状态等实际导入后再回填。</p>
+  </section>
+
+  <section class="sec" id="ghost-sfx">
+    <div class="sec-head">
+      <span class="sec-no">07-1</span>
+      <h2 class="sec-title">鬼魂音效</h2>
+      <p class="sec-sub">全部走 3D 定位，距离衰减。听声辨位是找鬼房的主要手段。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">A-01</span>
+        <h3 class="ev-name">呼吸声 <span class="ev-en">BREATHING</span></h3>
+        <p class="ev-judge">触发：鬼与玩家距离进入阈值内且未处于猎杀。</p>
+        <p class="ev-judge">规则：随机间隔单次播放，越近越清晰，用于暗示“它就在这一带”。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-02</span>
+        <h3 class="ev-name">耳语与低吼 <span class="ev-en">WHISPER / GROWL</span></h3>
+        <p class="ev-judge">触发：鬼在鬼房内移动，或对玩家产生一次威胁性反应。</p>
+        <p class="ev-judge">规则：多段随机拼接，避免同一段重复听出规律。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-03</span>
+        <h3 class="ev-name">脚步声 <span class="ev-en">FOOTSTEPS</span></h3>
+        <p class="ev-judge">触发：鬼在移动，速度快慢对应鬼的移动速度。</p>
+        <p class="ev-judge">规则：与移动速度绑定播放速率，猎杀时明显加快，是最重要的距离线索。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-04</span>
+        <h3 class="ev-name">猎杀追逐音 <span class="ev-en">HUNT CHASE</span></h3>
+        <p class="ev-judge">触发：猎杀开始且鬼锁定玩家。</p>
+        <p class="ev-judge">规则：持续循环，音量随距离变化；鬼丢失目标后转为搜索音。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-05</span>
+        <h3 class="ev-name">现身尖啸 <span class="ev-en">MANIFEST</span></h3>
+        <p class="ev-judge">触发：鬼在玩家视野内显形。</p>
+        <p class="ev-judge">规则：单次播放，配合画面抖动与理智一次性下降。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-06</span>
+        <h3 class="ev-name">互动音 <span class="ev-en">INTERACTION</span></h3>
+        <p class="ev-judge">触发：鬼开门、关灯、抛掷物体、敲击墙面。</p>
+        <p class="ev-judge">规则：按物体类型分别配置，同一房间连续触发要加冷却，否则听感变吵。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="device-sfx">
+    <div class="sec-head">
+      <span class="sec-no">07-2</span>
+      <h2 class="sec-title">设备反馈音</h2>
+      <p class="sec-sub">手持设备的即时反馈。它们是玩家判断状态的第二套仪表盘。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">A-07</span>
+        <h3 class="ev-name">EMF 嘀声 <span class="ev-en">EMF BEEP</span></h3>
+        <p class="ev-judge">触发：读取器检测到电磁等级。</p>
+        <p class="ev-judge">规则：五个档位五种节奏，5 级最急，越急越接近证据。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-08</span>
+        <h3 class="ev-name">通灵盒底噪 <span class="ev-en">SPIRIT BOX HISS</span></h3>
+        <p class="ev-judge">触发：设备开启后持续播放。</p>
+        <p class="ev-judge">规则：底噪循环，鬼回应时插入一段独立语音，两者不重叠。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-09</span>
+        <h3 class="ev-name">点阵嗡鸣 <span class="ev-en">D.O.T.S. HUM</span></h3>
+        <p class="ev-judge">触发：投影仪开启期间。</p>
+        <p class="ev-judge">规则：极低音量的持续电流声，显形瞬间加一层上扬音。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-10</span>
+        <h3 class="ev-name">摄像机开关 <span class="ev-en">CAMERA TOGGLE</span></h3>
+        <p class="ev-judge">触发：开关夜视、切换监控画面。</p>
+        <p class="ev-judge">规则：短促机械音，不参与氛围，只做操作确认。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-11</span>
+        <h3 class="ev-name">心跳 <span class="ev-en">HEARTBEAT</span></h3>
+        <p class="ev-judge">触发：理智低于阈值，或鬼在近距离内。</p>
+        <p class="ev-judge">规则：随理智下降加快频率，是给玩家的压力提示，不占用 3D 声场。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="ambience">
+    <div class="sec-head">
+      <span class="sec-no">07-3</span>
+      <h2 class="sec-title">环境氛围</h2>
+      <p class="sec-sub">长时间循环的底噪，负责让房子“活着”。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">A-12</span>
+        <h3 class="ev-name">风声 <span class="ev-en">WIND</span></h3>
+        <p class="ev-judge">触发：室外与窗边区域。</p>
+        <p class="ev-judge">规则：长循环，随天气切换强弱，室内明显衰减。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-13</span>
+        <h3 class="ev-name">电流嗡鸣 <span class="ev-en">ELECTRIC HUM</span></h3>
+        <p class="ev-judge">触发：配电箱附近、开灯房间。</p>
+        <p class="ev-judge">规则：低音量循环，停电后整体静音，用来强调“电闸被拉了”。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-14</span>
+        <h3 class="ev-name">地板吱呀 <span class="ev-en">FLOOR CREAK</span></h3>
+        <p class="ev-judge">触发：玩家踩到特定木地板。</p>
+        <p class="ev-judge">规则：随机挑几块板子触发，会暴露位置，躲藏时要绕开。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-15</span>
+        <h3 class="ev-name">家具与门轴 <span class="ev-en">FURNITURE</span></h3>
+        <p class="ev-judge">触发：开关门、抽屉、柜门。</p>
+        <p class="ev-judge">规则：按材质分几套，同一物体重复使用同一音色便于辨认。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-16</span>
+        <h3 class="ev-name">雨与雷 <span class="ev-en">RAIN / THUNDER</span></h3>
+        <p class="ev-judge">触发：雨天天气。</p>
+        <p class="ev-judge">规则：雨声循环铺底，雷声随机间隔，可盖住部分鬼的脚步声。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="music">
+    <div class="sec-head">
+      <span class="sec-no">07-4</span>
+      <h2 class="sec-title">系统音乐</h2>
+      <p class="sec-sub">只在关键节点出现，平时保持安静，才衬得出突然的响。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">A-17</span>
+        <h3 class="ev-name">猎杀 BGM <span class="ev-en">HUNT THEME</span></h3>
+        <p class="ev-judge">触发：猎杀开始。</p>
+        <p class="ev-judge">规则：随猎杀进度升调，猎杀结束后淡出，不硬切。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-18</span>
+        <h3 class="ev-name">事件提示 <span class="ev-en">EVENT CUE</span></h3>
+        <p class="ev-judge">触发：鬼事件、停电、证据被确认。</p>
+        <p class="ev-judge">规则：短促单音，不同事件用不同音高，避免与氛围音混在一起。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">A-19</span>
+        <h3 class="ev-name">结算音 <span class="ev-en">RESULT STING</span></h3>
+        <p class="ev-judge">触发：活着带出证据、判断正确或团灭。</p>
+        <p class="ev-judge">规则：三种结局三套结尾，成功与失败在音色上明确区分。</p>
+        <p class="ev-warn">素材状态：待录制</p>
+      </article>
+    </div>
+    <p class="ghost-foot">共 19 项 · 触发条件与播放规则为设计口径 · 素材名与完成状态待导入后回填</p>
+  </section>
+
+  <section class="sec" id="back">
+    <a class="btn" href="index.html"><span>返回项目主页</span><span class="arrow">→</span></a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-l">
+      <span class="foot-brand">PHASMO<em>·</em>MC</span>
+      <span class="foot-txt">迷你世界 UGC 项目 · 非官方作品，与《恐鬼症》原作及迷你世界官方无隶属关系</span>
+    </div>
+    <div class="foot-r">
+      <span>GitHub Pages · 纯静态多页</span><br>
+      <span>无外部依赖 · 可直接部署</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.animationDelay = (0.12 + Math.min(Math.max(idx, 0), 6) * 0.07) + "s";
+  });
+</script>
+
+</body>
+</html>

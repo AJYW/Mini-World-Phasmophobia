@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>道具图鉴 · 恐鬼症 迷你世界复刻计划</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#070808">
+<meta name="description" content="恐鬼症道具图鉴：证据道具、生存辅助、诅咒道具与侦查设备的用途及复刻做法。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=3">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-txt">PHASMO<em>·</em>MC</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">核心机制</a>
+      <a href="evidence.html">证据系统</a>
+      <a href="ghosts.html">鬼种图鉴</a>
+      <a href="items.html" class="active">道具图鉴</a>
+      <a href="audio.html">音频图鉴</a>
+      <a href="log.html">开发日志</a>
+      <a href="assets.html">制作资源</a>
+    </nav>
+    <span class="nav-status"><i></i>开发中 v2.0</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <p class="kicker">ITEMS <span>/</span> 携带物清单</p>
+    <h1 class="page-title">道具图鉴</h1>
+    <p class="lead">一套装备决定这一局能问出多少东西。按用途分成四组：负责出证据的、保命的、主动搞事的、帮你盯住鬼房的。名称与用途按官方 2.0 整理，最后一列是实现思路，不是已完成状态。</p>
+  </section>
+
+  <section class="sec" id="evid-items">
+    <div class="sec-head">
+      <span class="sec-no">06-1</span>
+      <h2 class="sec-title">证据道具</h2>
+      <p class="sec-sub">七件，一一对应七类证据。缺一件，那类证据就只能靠排除法。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">I-01</span>
+        <h3 class="ev-name">EMF 读取器 <span class="ev-en">EMF READER</span></h3>
+        <p class="ev-judge">读 1–5 级电磁强度，<b>只有 5 级算证据</b>，2–4 级只是过程量。</p>
+        <p class="ev-judge">复刻做法：按距离与事件类型输出档位，鬼互动瞬间把目标点顶到 5 级，用嘀声频率区分档位。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-02</span>
+        <h3 class="ev-name">通灵盒 <span class="ev-en">SPIRIT BOX</span></h3>
+        <p class="ev-judge">在鬼房内提问，鬼可给出直接语音回应。</p>
+        <p class="ev-judge">复刻做法：判定玩家是否在鬼房区域、是否单人、是否关灯，三个条件都满足才掷回应概率。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-03</span>
+        <h3 class="ev-name">紫外线灯 <span class="ev-en">UV LIGHT</span></h3>
+        <p class="ev-judge">照门、开关、键盘，显示绿色手印或足迹。</p>
+        <p class="ev-judge">复刻做法：给可互动方块挂“被触碰”标记，紫外照射时按标记生成贴花，定时衰减。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-04</span>
+        <h3 class="ev-name">摄像机 <span class="ev-en">VIDEO CAMERA</span></h3>
+        <p class="ev-judge">夜视画面里能看到灵球漂浮。</p>
+        <p class="ev-judge">复刻做法：灵球只在“镜头内 + 夜视开启”时对玩家可见，肉眼视角下强制隐藏。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-05</span>
+        <h3 class="ev-name">鬼魂笔记 <span class="ev-en">GHOST WRITING BOOK</span></h3>
+        <p class="ev-judge">放好后书页上出现手写文字。</p>
+        <p class="ev-judge">复刻做法：书本放下即注册为互动点，鬼经过时按概率“书写”，替换为带字贴图并播一次音效。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-06</span>
+        <h3 class="ev-name">点阵投影仪 <span class="ev-en">D.O.T.S.</span></h3>
+        <p class="ev-judge">绿色点阵里浮出鬼魂轮廓。</p>
+        <p class="ev-judge">复刻做法：投影范围内周期性显形鬼模型轮廓，单次约 6 秒，御灵只在摄像机画面里显。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-07</span>
+        <h3 class="ev-name">温度计 <span class="ev-en">THERMOMETER</span></h3>
+        <p class="ev-judge">测房间温度，低于 0°C 才算刺骨寒温。</p>
+        <p class="ev-judge">复刻做法：按房间分区记温度变量，鬼房持续降温，开电闸后其他房间回升做对比。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="survive-items">
+    <div class="sec-head">
+      <span class="sec-no">06-2</span>
+      <h2 class="sec-title">生存与辅助</h2>
+      <p class="sec-sub">不出证据，但决定你能不能活着把证据带出去。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">I-08</span>
+        <h3 class="ev-name">手电筒 <span class="ev-en">FLASHLIGHT</span></h3>
+        <p class="ev-judge">基础照明，开启时照亮正前方小范围。</p>
+        <p class="ev-judge">复刻做法：给玩家挂点光源，关闭状态下黑暗区域持续扣理智。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-09</span>
+        <h3 class="ev-name">强光手电 <span class="ev-en">STRONG FLASHLIGHT</span></h3>
+        <p class="ev-judge">照射范围与亮度更大，占一个携带位。</p>
+        <p class="ev-judge">复刻做法：同款光源换大半径参数，猎杀中可短暂干扰部分鬼的视线判定。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-10</span>
+        <h3 class="ev-name">盐 <span class="ev-en">SALT</span></h3>
+        <p class="ev-judge">鬼踩过留下脚印，短时间内阻挡其通过。</p>
+        <p class="ev-judge">复刻做法：盐堆注册为区域，鬼进入时生成脚印并触发一次停顿；魅影类不踩盐。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-11</span>
+        <h3 class="ev-name">十字架 <span class="ev-en">CRUCIFIX</span></h3>
+        <p class="ev-judge">在范围内可阻止鬼发起猎杀，有使用次数。</p>
+        <p class="ev-judge">复刻做法：猎杀判定前先查十字架覆盖区与剩余次数，命中则取消本次猎杀并扣一次。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-12</span>
+        <h3 class="ev-name">香 <span class="ev-en">SMUDGE STICKS</span></h3>
+        <p class="ev-judge">点燃后短时间内鬼失去追踪，猎杀中可用来脱身。</p>
+        <p class="ev-judge">复刻做法：点燃期间清空鬼的目标准点，并给一段免疫窗口，烟效随时间扩散。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-13</span>
+        <h3 class="ev-name">理智药 <span class="ev-en">SANITY MEDICATION</span></h3>
+        <p class="ev-judge">一次性回复理智，用量有限。</p>
+        <p class="ev-judge">复刻做法：使用后按固定值回升并播一次服药的 UI 反馈，冷却期内不可再用。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="cursed-items">
+    <div class="sec-head">
+      <span class="sec-no">06-3</span>
+      <h2 class="sec-title">诅咒道具</h2>
+      <p class="sec-sub">每张图随机刷一件。好用，但都有代价，而且用过就暴露位置。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">I-14</span>
+        <h3 class="ev-name">塔罗牌 <span class="ev-en">TAROT CARDS</span></h3>
+        <p class="ev-judge">一副 10 张，抽到命运之轮时绿火涨理智、红火跌理智。</p>
+        <p class="ev-judge">复刻做法：牌堆用随机表驱动，抽完 10 张后猎杀时长延长 20 秒，猎杀中抽必为愚者。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-15</span>
+        <h3 class="ev-name">通灵板 <span class="ev-en">OUIJA BOARD</span></h3>
+        <p class="ev-judge">直接问鬼问题，会持续消耗理智。</p>
+        <p class="ev-judge">复刻做法：提问进入问答状态，每次回应扣固定理智，理智过低时更容易触发猎杀。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-16</span>
+        <h3 class="ev-name">召唤圈 <span class="ev-en">SUMMONING CIRCLE</span></h3>
+        <p class="ev-judge">点燃蜡烛把鬼直接召到圈内，随后大概率立刻猎杀。</p>
+        <p class="ev-judge">复刻做法：点燃全部蜡烛后把鬼传送到圈心并锁定玩家，短暂延迟后强制进入猎杀。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-17</span>
+        <h3 class="ev-name">巫毒娃娃 <span class="ev-en">VOODOO DOLL</span></h3>
+        <p class="ev-judge">扎针触发鬼的互动，扎得越多越危险。</p>
+        <p class="ev-judge">复刻做法：每扎一针按概率触发互动或直接启动猎杀，剩余针数即为风险表。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-18</span>
+        <h3 class="ev-name">音乐盒 <span class="ev-en">MUSIC BOX</span></h3>
+        <p class="ev-judge">播放音乐吸引鬼靠近，接近到一定距离会停止并引发猎杀。</p>
+        <p class="ev-judge">复刻做法：音乐期间鬼持续向音源移动，玩家靠近到阈值时中断播放并触发猎杀。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-19</span>
+        <h3 class="ev-name">猴子爪 <span class="ev-en">MONKEY PAW</span></h3>
+        <p class="ev-judge">许愿换条件，每个愿望都带一个代价。</p>
+        <p class="ev-judge">复刻做法：愿望做成开关表，选完立即生效并叠加负面状态，剩余愿望次数可见。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="scout-items">
+    <div class="sec-head">
+      <span class="sec-no">06-4</span>
+      <h2 class="sec-title">侦查设备</h2>
+      <p class="sec-sub">不进鬼房也能盯住它。用车载监控室看画面，比人站在走廊里安全。</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev-card reveal">
+        <span class="ev-no">I-20</span>
+        <h3 class="ev-name">三脚架 <span class="ev-en">TRIPOD</span></h3>
+        <p class="ev-judge">固定摄像机，可远程切画面。</p>
+        <p class="ev-judge">复刻做法：架设后生成固定机位，监控室里可切换视角，镜头内同样能拍到灵球。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-21</span>
+        <h3 class="ev-name">头戴摄像头 <span class="ev-en">HEAD CAMERA</span></h3>
+        <p class="ev-judge">跟随佩戴者的视角，队友可在监控里看到。</p>
+        <p class="ev-judge">复刻做法：把玩家第一视角画面投到监控屏，离线或死亡则画面中断。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-22</span>
+        <h3 class="ev-name">运动传感器 <span class="ev-en">MOTION SENSOR</span></h3>
+        <p class="ev-judge">贴墙放置，检测到移动会亮灯提示。</p>
+        <p class="ev-judge">复刻做法：区域内检测非玩家实体移动，触发时点亮并记录时间戳。</p>
+      </article>
+      <article class="ev-card reveal">
+        <span class="ev-no">I-23</span>
+        <h3 class="ev-name">抛物面麦克风 <span class="ev-en">PARABOLIC MIC</span></h3>
+        <p class="ev-judge">远距离收音，能听到别的房间的动静。</p>
+        <p class="ev-judge">复刻做法：按朝向做锥形收音范围，把远处鬼的音效按距离衰减后传到耳返。</p>
+      </article>
+    </div>
+    <p class="ghost-foot">共 23 件 · 道具名与用途按官方 2.0 整理 · “复刻做法”是实现思路，实际以触发器搭建结果为准</p>
+  </section>
+
+  <section class="sec" id="back">
+    <a class="btn" href="index.html"><span>返回项目主页</span><span class="arrow">→</span></a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-l">
+      <span class="foot-brand">PHASMO<em>·</em>MC</span>
+      <span class="foot-txt">迷你世界 UGC 项目 · 非官方作品，与《恐鬼症》原作及迷你世界官方无隶属关系</span>
+    </div>
+    <div class="foot-r">
+      <span>GitHub Pages · 纯静态多页</span><br>
+      <span>无外部依赖 · 可直接部署</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.animationDelay = (0.12 + Math.min(Math.max(idx, 0), 6) * 0.07) + "s";
+  });
+</script>
+
+</body>
+</html>

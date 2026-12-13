@@ -1,7 +1,7 @@
 :root{
     --bg:#070808;
-    --panel:#0c0e0e;
-    --panel-2:#0f1211;
+    --panel:rgba(11,13,13,.58);
+    --panel-2:rgba(15,18,17,.72);
     --line:rgba(255,255,255,.09);
     --line-strong:rgba(255,255,255,.2);
     --text:#e7ebe9;
@@ -246,9 +246,10 @@
   }
 
   /* ---------- 机制卡 ---------- */
-  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
   .mcard{
     background:var(--panel);padding:32px 30px 30px;
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
     display:flex;flex-direction:column;gap:12px;
     transition:background .3s;
   }
@@ -281,10 +282,11 @@
   /* ---------- 图鉴 ---------- */
   .ghost-grid{
     display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
-    gap:1px;background:var(--line);border:1px solid var(--line);
+    gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);
   }
   .gcard{
     background:var(--panel);padding:20px 18px 18px;
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
     display:flex;flex-direction:column;gap:3px;position:relative;
     transition:background .28s;
   }
@@ -309,10 +311,10 @@
 
   /* ---------- 阿斯旺 ---------- */
   .aswan{
-    display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
-    border:1px solid var(--line);
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border-top:1px solid var(--line);border-left:1px solid var(--line);
   }
-  .aswan-l,.aswan-r{background:var(--panel);padding:36px 34px}
+  .aswan-l,.aswan-r{background:var(--panel);padding:36px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
   .aswan-tag{
     font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--accent);
     display:inline-block;border:1px solid rgba(62,224,143,.28);padding:3px 9px;margin-bottom:18px;
