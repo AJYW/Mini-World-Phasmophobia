@@ -11,7 +11,7 @@
     --accent-soft:rgba(62,224,143,.5);
     --accent-glow:rgba(62,224,143,.14);
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-    --maxw:1120px;
+    --maxw:min(1440px,92vw);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   /* 隐藏滚动条但保留滚动能力（Firefox / 老 Edge / WebKit） */
@@ -118,7 +118,7 @@
   .hero{
     position:relative;max-width:var(--maxw);margin:0 auto;
     padding:88px 24px 64px;
-    display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;
+    display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:64px;align-items:center;
     min-height:min(78vh,700px);
   }
   .hero::after{
@@ -158,7 +158,7 @@
   .btn .arrow{font-family:var(--mono);font-size:12px}
 
   .hero-visual{display:flex;align-items:center;justify-content:center;animation:fadeUp 1.1s .3s both}
-  .emf{width:100%;max-width:340px;height:auto;overflow:visible}
+  .emf{width:100%;max-width:480px;height:auto;overflow:visible}
   .emf .ring{stroke:rgba(255,255,255,.07);fill:none}
   .emf .bar{fill:var(--accent);opacity:.16;animation:emfPulse 2.6s ease-in-out infinite}
   .emf .b2{animation-delay:.16s}
@@ -182,7 +182,7 @@
   }
   .stat:first-child{border-left:none;padding-left:0}
   .stat-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim-2)}
-  .stat-v{font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.2}
+  .stat-v{font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(24px,2.1vw,34px);font-weight:700;line-height:1.2}
   .stat-v small{font-size:12px;color:var(--dim);font-weight:400;font-family:var(--mono);margin-left:4px}
   .stat-note{font-size:11.5px;color:var(--dim-2);font-family:var(--mono);letter-spacing:.02em}
   .id-strip{
@@ -230,7 +230,7 @@
 
   /* ---------- 图鉴 ---------- */
   .ghost-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
     gap:1px;background:var(--line);border:1px solid var(--line);
   }
   .gcard{
@@ -422,7 +422,7 @@
 
   /* ---------- 证据卡 ---------- */
   .ev-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));
     gap:12px;
   }
   .ev-card{
