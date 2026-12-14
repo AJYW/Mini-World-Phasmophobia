@@ -524,9 +524,10 @@
   .audio-cols .a-en{font-size:10px;margin-left:8px}
   .audio-cols .a-desc{font-size:12.5px}
   .audio-list{border-top:1px solid var(--line)}
+  #list .sec-head{margin-bottom:26px}
   .arow{
     display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:0 22px;align-items:center;
-    padding:23px 2px;border-bottom:1px solid var(--line);
+    padding:16px 2px;border-bottom:1px solid var(--line);
     transition:background .25s;
   }
   .arow:hover{background:rgba(62,224,143,.035)}
